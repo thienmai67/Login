@@ -1,0 +1,62 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+
+body { min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); overflow:hidden; }
+
+/* Quầng sáng nền, GSAP sẽ cho trôi */
+.blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
+.blob1 { width:340px; height:340px; background:#00c9ff; top:-90px; left:-70px; }
+.blob2 { width:300px; height:300px; background:#ff5f9e; bottom:-80px; right:-60px; }
+
+/* Thẻ chính */
+.card { position:relative; width:820px; max-width:94vw; height:540px;
+  background:rgba(255,255,255,.08); backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18); border-radius:24px; overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.45); }
+
+/* Hai panel, vị trí do GSAP điều khiển */
+.panel { position:absolute; top:0; height:100%; width:50%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:0 52px; text-align:center; color:#fff; }
+.panel h1 { font-size:34px; margin-bottom:8px; }
+.panel p { opacity:.8; margin-bottom:20px; font-size:14px; }
+.signin { left:0; z-index:2; }
+.signup { left:0; opacity:0; z-index:1; pointer-events:none; }
+
+/* Tấm trượt màu */
+.overlay-wrap { position:absolute; top:0; left:50%; width:50%; height:100%; overflow:hidden; z-index:10; }
+.overlay { position:relative; left:-100%; width:200%; height:100%; color:#fff;
+  background:linear-gradient(135deg,#00c9ff,#7b2ff7,#ff5f9e); background-size:200% 200%; }
+.overlay-panel { position:absolute; top:0; width:50%; height:100%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:0 44px; text-align:center; }
+.overlay-left { }
+.overlay-right { right:0; }
+.overlay-panel h1 { font-size:36px; margin-bottom:12px; }
+.overlay-panel p { opacity:.92; margin-bottom:24px; line-height:1.55; }
+
+/* Ô nhập và mắt hiện mật khẩu */
+.field { position:relative; width:100%; margin:8px 0; }
+input { width:100%; padding:13px 42px 13px 16px; border:none; border-radius:12px; outline:none;
+  background:rgba(255,255,255,.14); color:#fff; font-size:15px; transition:.25s; }
+input::placeholder { color:rgba(255,255,255,.65); }
+input:focus { background:rgba(255,255,255,.24); box-shadow:0 0 0 2px #00c9ff; transform:scale(1.015); }
+.eye { position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  background:none; border:none; cursor:pointer; font-size:17px; opacity:.8; }
+
+/* Nút bấm */
+button.main { margin-top:16px; padding:13px 46px; border:none; border-radius:999px; cursor:pointer;
+  background:linear-gradient(90deg,#00c9ff,#7b2ff7); color:#fff; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; font-size:13px; }
+button.ghost { padding:12px 42px; border:2px solid #fff; border-radius:999px; background:transparent;
+  color:#fff; font-weight:700; letter-spacing:1px; text-transform:uppercase; font-size:13px; cursor:pointer; }
+button.ghost:hover { background:#fff; color:#7b2ff7; }
+
+.or { margin:18px 0 10px; font-size:12px; opacity:.7; letter-spacing:2px; }
+.msg { min-height:20px; margin-top:12px; font-size:13.5px; }
+.msg.ok { color:#7dffb2; }
+.msg.err { color:#ffb3c2; }
+
+@media (max-width:640px){
+  .card{height:600px}
+  .panel{padding:0 26px}
+  .overlay-panel{padding:0 22px}
+}
